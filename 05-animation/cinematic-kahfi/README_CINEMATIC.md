@@ -105,3 +105,12 @@ Skrip memilih `BLENDER_EEVEE_NEXT` atau `BLENDER_EEVEE` sesuai versi. Saya hanya
 - **Shot 1 dan 5** harus jauh (sekitar 40 m) supaya keenam kartu muat di layar vertikal. Karakter di dua shot itu kecil. Itu konsekuensi 6 podium berjajar pada rasio 9:16 dengan lensa 30-32 mm.
 - **Fisika dan simulasi** (rumput, kain) tidak ada. Gerak lingkungan hanya keyframe.
 - **Belum diterapkan ke semua aset.** Sesuai permintaan, ini baru scene uji.
+
+## 6. Versi GLB (`Kahfi_Cinematic_TestScene.glb`)
+
+Diekspor dari scene hasil, untuk pipeline AI/3D lain.
+
+- Isi: 783 node, 615 mesh, 6 skin (18 tulang masing-masing), 5 kamera, lampu, dan 15 animasi (10 animasi karakter dengan nama dan jumlah channel sama seperti GLB asli, plus 5 animasi pintu/jendela/lift).
+- **Tidak ikut:** gerak kamera, goyang pohon, dan daun melayang (hanya ada di `.blend`), karena eksportnya memakai track NLA seperti paket asli. Pergantian kamera lewat marker juga tidak bisa dibawa ke glTF.
+- **Tidak ikut:** variasi roughness, bump prosedural, dan AO. glTF tidak membawa node prosedural, jadi yang terbawa hanya warna dasar dan tekstur gambar. Versi yang benar-benar bertekstur butuh bake per objek di Cycles dan belum saya kerjakan.
+- Pelajaran dari ekspor: tata letak NLA karakter saya kembalikan ke bentuk asli sebelum ekspor, supaya 10 action tetap utuh.
