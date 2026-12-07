@@ -1,0 +1,275 @@
+{
+ "duration": 70.19102,
+ "silences": [
+  [
+   0.55449,
+   0.9383220000000001
+  ],
+  [
+   1.34122,
+   1.753057
+  ],
+  [
+   3.32345,
+   3.9044019999999997
+  ],
+  [
+   5.08608,
+   5.493336
+  ],
+  [
+   7.97404,
+   8.400117
+  ],
+  [
+   9.90181,
+   10.468862
+  ],
+  [
+   13.9022,
+   14.409864
+  ],
+  [
+   18.333,
+   18.834156
+  ],
+  [
+   22.9922,
+   23.570567
+  ],
+  [
+   25.9362,
+   26.421438
+  ],
+  [
+   28.7283,
+   29.151837
+  ],
+  [
+   30.8722,
+   31.31288
+  ],
+  [
+   33.3192,
+   33.777635000000004
+  ],
+  [
+   39.6382,
+   40.114776
+  ],
+  [
+   42.4533,
+   42.848833
+  ],
+  [
+   43.8188,
+   44.407417
+  ],
+  [
+   49.7222,
+   50.19805
+  ],
+  [
+   54.0991,
+   54.617876
+  ],
+  [
+   59.1588,
+   59.70456
+  ],
+  [
+   64.6859,
+   65.172521
+  ],
+  [
+   67.1594,
+   67.55561300000001
+  ],
+  [
+   68.9344,
+   69.320863
+  ]
+ ],
+ "cues": [
+  {
+   "text": "Bayangin, Kahfi.",
+   "start": 0.0,
+   "end": 1.547
+  },
+  {
+   "text": "Fresh graduate dari Sidoarjo.",
+   "start": 1.547,
+   "end": 3.614
+  },
+  {
+   "text": "Tiap pagi,",
+   "start": 3.614,
+   "end": 5.29
+  },
+  {
+   "text": "satu hal yang selalu ada di kepalanya...",
+   "start": 5.29,
+   "end": 8.187
+  },
+  {
+   "text": "Nyari kerja di Surabaya itu paling susah.",
+   "start": 8.187,
+   "end": 10.185
+  },
+  {
+   "text": "Saingannya banyak,",
+   "start": 10.185,
+   "end": 12.019
+  },
+  {
+   "text": "katanya. Tapi,",
+   "start": 12.019,
+   "end": 12.82
+  },
+  {
+   "text": "coba lihat data resmi BPS,",
+   "start": 12.82,
+   "end": 14.156
+  },
+  {
+   "text": "Agustus 2025. Di Surabaya,",
+   "start": 14.156,
+   "end": 16.384
+  },
+  {
+   "text": "tingkat pengangguran terbukanya 4,84 persen.",
+   "start": 16.384,
+   "end": 19.651
+  },
+  {
+   "text": "Artinya, dari 100 angkatan kerja,",
+   "start": 19.651,
+   "end": 21.616
+  },
+  {
+   "text": "sekitar 5 orang belum dapat kerja.",
+   "start": 21.616,
+   "end": 24.232
+  },
+  {
+   "text": "Nah, menariknya...",
+   "start": 24.232,
+   "end": 25.178
+  },
+  {
+   "text": "kampung halaman Kahfi justru lebih tinggi.",
+   "start": 25.178,
+   "end": 28.94
+  },
+  {
+   "text": "Sidoarjo di angka 5,75 persen.",
+   "start": 28.94,
+   "end": 31.093
+  },
+  {
+   "text": "Gresik 5,47 persen.",
+   "start": 31.093,
+   "end": 31.986
+  },
+  {
+   "text": "Bangkalan 5,31 persen.",
+   "start": 31.986,
+   "end": 33.548
+  },
+  {
+   "text": "Sementara Lamongan 4,29 persen,",
+   "start": 33.548,
+   "end": 35.646
+  },
+  {
+   "text": "dan Kabupaten Mojokerto cuma 3,49 persen.",
+   "start": 35.646,
+   "end": 38.12
+  },
+  {
+   "text": "Jadi, Surabaya bukan yang paling susah.",
+   "start": 38.12,
+   "end": 40.926
+  },
+  {
+   "text": "Posisinya justru ada di tengah.",
+   "start": 40.926,
+   "end": 42.651
+  },
+  {
+   "text": "Sekarang soal gaji.",
+   "start": 42.651,
+   "end": 44.967
+  },
+  {
+   "text": "UMK Surabaya memang masih",
+   "start": 44.967,
+   "end": 46.568
+  },
+  {
+   "text": "yang paling tinggi,",
+   "start": 46.568,
+   "end": 47.732
+  },
+  {
+   "text": "sekitar 5,29 juta rupiah.",
+   "start": 47.732,
+   "end": 49.96
+  },
+  {
+   "text": "Gresik dan Sidoarjo nyusul tipis,",
+   "start": 49.96,
+   "end": 51.701
+  },
+  {
+   "text": "di atas 5,19 juta.",
+   "start": 51.701,
+   "end": 52.647
+  },
+  {
+   "text": "Lamongan sekitar 3,2 juta,",
+   "start": 52.647,
+   "end": 54.358
+  },
+  {
+   "text": "dan Bangkalan 2,55 juta.",
+   "start": 54.358,
+   "end": 56.077
+  },
+  {
+   "text": "Tapi ingat...",
+   "start": 56.077,
+   "end": 56.732
+  },
+  {
+   "text": "angka statistik ini bukan ukuran gampang",
+   "start": 56.732,
+   "end": 59.432
+  },
+  {
+   "text": "atau susahnya satu orang dapat kerja.",
+   "start": 59.432,
+   "end": 62.081
+  },
+  {
+   "text": "Semuanya tetap tergantung bidang,",
+   "start": 62.081,
+   "end": 64.929
+  },
+  {
+   "text": "skill, dan pengalamanmu.",
+   "start": 64.929,
+   "end": 66.133
+  },
+  {
+   "text": "Jadi, jangan cuma ikut kata orang.",
+   "start": 66.133,
+   "end": 69.128
+  },
+  {
+   "text": "Ikuti data, apa adanya.",
+   "start": 69.128,
+   "end": 70.191
+  }
+ ]
+}
