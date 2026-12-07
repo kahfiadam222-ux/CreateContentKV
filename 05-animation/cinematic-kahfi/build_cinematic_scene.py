@@ -45,6 +45,18 @@ SHOTS = [
 ]
 F_START, F_END = 1, 540  # 18.0 s at 30 fps
 
+# Optional custom shot plan (used by the VO video): CINE_PLAN=<json file>
+#   {"fend": 2196, "shots": [["CAM_06_X", 1, 108, "CAM_01_ESTABLISHING"], ...]}
+# A 4th element names the original camera whose move/lens is cloned into a new camera object.
+BASE = {}
+import os, json as _json
+if os.environ.get("CINE_PLAN"):
+    _plan = _json.load(open(os.environ["CINE_PLAN"]))
+    F_END = int(_plan["fend"])
+    SHOTS = [(s_[0], int(s_[1]), int(s_[2])) for s_ in _plan["shots"]]
+    BASE = {s_[0]: s_[3] for s_ in _plan["shots"] if len(s_) > 3}
+PERF_SCALE = (F_END - F_START) / 539.0
+
 report = []
 
 
@@ -780,6 +792,7 @@ def run_performance():
         idle.mute = False
         # timed overlays
         for action, start in PERF[c]:
+            start = F_START + int(round((start - F_START) * PERF_SCALE))
             tr = tracks[action]
             s = tr.strips[0]
             alen = s.action_frame_end - s.action_frame_start
@@ -885,8 +898,19 @@ def run_cameras():
     for m in list(scene.timeline_markers):
         scene.timeline_markers.remove(m)
     for cam_name, f0, f1 in SHOTS:
+        if cam_name in BASE and bpy.data.objects.get(cam_name) is None:
+            src = obj(BASE[cam_name])
+            cam = src.copy()
+            cam.data = src.data.copy()
+            cam.name = cam_name
+            cam.data.name = cam_name
+            cam.animation_data_clear()
+            for c_ in list(cam.constraints):
+                cam.constraints.remove(c_)
+            for col in src.users_collection:
+                col.objects.link(cam)
         cam = obj(cam_name)
-        fn, lens, fstop = SHOT_FN[cam_name]
+        fn, lens, fstop = SHOT_FN[BASE.get(cam_name, cam_name)]
         cd = cam.data
         cd.lens = lens
         cd.sensor_fit = "AUTO"
@@ -927,7 +951,7 @@ def run_cameras():
         mk = scene.timeline_markers.new("SHOT_" + cam_name[4:], frame=f0)
         mk.camera = cam
     scene.camera = obj(SHOTS[0][0])
-    log("cameras: 5 shots, 30-38 mm, f/3.2-4.5, Track-To aim empties (AIM_*), bezier-smoothed, camera cuts bound to markers")
+    log("cameras: %d shots," % len(SHOTS) + " 30-38 mm, f/3.2-4.5, Track-To aim empties (AIM_*), bezier-smoothed, camera cuts bound to markers")
 
 
 # ---- safe-area audit ------------------------------------------------------
@@ -955,11 +979,12 @@ def safe_area_audit():
     worst = 0
     for cam_name, f0, f1 in SHOTS:
         cam = obj(cam_name)
+        bname = BASE.get(cam_name, cam_name)
         for f in (f0, (f0 + f1) // 2, f1):
             scene.frame_set(f)
             bpy.context.view_layer.update()
             bad = []
-            for cn in names[cam_name]:
+            for cn in names[bname]:
                 co = obj(cn)
                 for corner in co.bound_box:
                     p = co.matrix_world @ Vector(corner)
@@ -967,7 +992,7 @@ def safe_area_audit():
                     if not (0.07 <= x <= 0.93 and 0.07 <= y <= 0.99) or z < 0:
                         bad.append((cn, round(x, 2), round(y, 2)))
                         break
-            for ch in char_for_shot[cam_name]:
+            for ch in char_for_shot[bname]:
                 a = obj(head_of[ch]).matrix_world.translation
                 for dz in (0.0, 2.9):   # feet and head
                     p = Vector((a.x, a.y, a.z + dz))
