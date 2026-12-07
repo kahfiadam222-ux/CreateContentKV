@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Template Animasi 9:16</title>
+<style>
+  html, body { margin: 0; background: #111; height: 100%; display: grid; place-items: center; }
+  canvas { height: 95vh; aspect-ratio: 9 / 16; background: #fff; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const FPS = 30, DURASI = 5; // detik
+const ctx = document.getElementById('c').getContext('2d');
+let frame = 0;
+
+function gambar(t) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  // contoh: lingkaran bergerak
+  const x = 140 + (800 * (t / DURASI));
+  ctx.fillStyle = '#e63946';
+  ctx.beginPath();
+  ctx.arc(x, 960, 100, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function loop() {
+  const t = (frame / FPS) % DURASI;
+  gambar(t);
+  frame++;
+  setTimeout(loop, 1000 / FPS);
+}
+loop();
+</script>
+</body>
+</html>

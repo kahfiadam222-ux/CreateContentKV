@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+06-renders/*
+!06-renders/.gitkeep
+*.mp4
+*.mov
+*.wav
+!04-assets/audio/*.wav
