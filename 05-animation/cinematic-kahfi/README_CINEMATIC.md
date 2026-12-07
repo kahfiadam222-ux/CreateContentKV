@@ -49,7 +49,7 @@ Satu skrip, tanpa mengubah mesh, rig, nama objek, atau parent.
 **Bevel:** 231 mesh lingkungan mendapat bevel 2 segmen. Mesh karakter tidak mendapat modifier apa pun.
 
 **Cahaya**
-- Key: matahari hangat dari kiri-depan, sudut sekitar 30 derajat, ukuran bayangan 1,6 derajat (tegas tapi tidak keras).
+- Key: matahari hangat dari kiri (hampir sejajar sisi kamera), elevasi sekitar 24 derajat, ukuran bayangan 1,6 derajat (tegas tapi tidak keras).
 - Fill: area dingin dari kanan-depan.
 - Rim: area hangat dari belakang.
 - Rasio key terhadap ambient sengaja dibuat tinggi supaya bayangan terbaca.
@@ -100,7 +100,7 @@ Skrip memilih `BLENDER_EEVEE_NEXT` atau `BLENDER_EEVEE` sesuai versi. Saya hanya
 
 - **Render penuh belum dibuat.** Mesin ini tidak punya GPU. Satu frame setengah resolusi butuh sekitar 30-55 detik di CPU, jadi 540 frame 1080x1920 butuh puluhan jam di sini. Yang tersedia: 10 frame contoh beresolusi rendah (sekitar 400x710, 16 sampel). Render final sebaiknya dilakukan di komputer dengan GPU.
 - **Hasil frame contoh bukan kualitas akhir.** Sampel dan resolusi sengaja rendah.
-- **Bayangan kontak masih lemah.** Bayangan matahari terlihat jelas pada teks kartu dan sebagai gradasi terang-gelap di sisi podium. Bayangan podium dan karakter di lantai plaza belum terlihat tegas di frame contoh, karena jatuh ke belakang-kanan dan lantai plaza berwarna sangat terang. Ini belum memenuhi target "contact shadow kuat". Langkah berikutnya yang saya sarankan: geser arah key ke samping kamera supaya bayangan jatuh ke area yang terlihat, dan uji dengan sampel lebih tinggi.
+- **Bayangan kontak membaik tapi belum sekuat target.** Setelah matahari digeser ke samping, sisi podium punya gradasi terang-gelap yang jelas dan bayangan semak, podium, serta teks kartu terlihat di lantai dan kertas. Bayangan kaki karakter di atas podium masih kecil karena tepi podium menutupi dari sudut kamera. Lantai plaza yang sangat terang membuat bayangan tampak lembut. Perlu dicek lagi pada render sampel penuh.
 - **Kartu sekunder terpotong** di tepi frame pada shot orbit (misalnya Lamongan di frame 265 dan 330). Audit area aman hanya memeriksa kartu target tiap shot, bukan kartu latar.
 - **Shot 1 dan 5** harus jauh (sekitar 40 m) supaya keenam kartu muat di layar vertikal. Karakter di dua shot itu kecil. Itu konsekuensi 6 podium berjajar pada rasio 9:16 dengan lensa 30-32 mm.
 - **Fisika dan simulasi** (rumput, kain) tidak ada. Gerak lingkungan hanya keyframe.

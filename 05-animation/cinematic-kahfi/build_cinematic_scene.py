@@ -332,7 +332,7 @@ def run_bevels():
 # ----------------------------------------------------------------------------
 # 3. world: procedural sky + drifting clouds
 # ----------------------------------------------------------------------------
-KEY_LOC = Vector((-21.0, -6.0, 13.0))      # warm key: camera-left, front, ~35 deg elevation
+KEY_LOC = Vector((-24.0, -2.0, 10.5))      # warm key: camera-left, front, ~35 deg elevation
 
 
 def run_world():
@@ -467,7 +467,7 @@ def run_lighting():
     aim_light(key, (0, 1.0, 3.0))
     kd = key.data
     kd.color = (1.0, 0.80, 0.58)
-    kd.energy = 3.8
+    kd.energy = 4.2
     kd.angle = math.radians(1.6)          # defined but not razor-hard
     kd.use_shadow = True
     for k, v in (("shadow_maximum_resolution", 0.001), ("shadow_filter_radius", 0.6),
@@ -480,7 +480,7 @@ def run_lighting():
     aim_light(fill, (0, 1.0, 5.0))
     fd = fill.data
     fd.color = (0.50, 0.68, 1.0)
-    fd.energy = 330.0
+    fd.energy = 220.0
     fd.size = 16.0
     fd.use_shadow = True
     if hasattr(fd, "shadow_filter_radius"):
